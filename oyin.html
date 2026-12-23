@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Son topish o'yini</title>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding: 40px;">
+  <h2>1 dan 10 gacha son toping 🎲</h2>
+  <input id="taxmin" type="number" min="1" max="10">
+  <button onclick="tekshir()">Tekshirish</button>
+  <p id="javob"></p>
+
+  <script>
+    let son = Math.floor(Math.random() * 10) + 1;
+
+    function tekshir() {
+      let taxmin = Number(document.getElementById("taxmin").value);
+      let matn;
+      if (taxmin > son) {
+        matn = "Kichikroq!";
+      } else if (taxmin < son) {
+        matn = "Kattaroq!";
+      } else {
+        matn = "Topdingiz! 🎉";
+      }
+      document.getElementById("javob").textContent = matn;
+    }
+  </script>
+</body>
+</html>
